@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>واو - WAW</title>
+    <!-- Custom Fonts will be loaded from styles.css -->
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Header Section -->
+    <header class="main-header">
+        <div class="container header-container">
+            <!-- Logo -->
+            <a href="index.html" class="logo">
+                <img src="Logo WAW.png" alt="واو" class="site-logo">
+            </a>
+
+            <!-- Navigation Menu -->
+            <nav class="main-nav">
+                <button class="menu-toggle"><i class="fa-solid fa-bars"></i></button>
+                <ul class="nav-links">
+                    <li><a href="index.html" class="nav-link active" data-color="lime">الرئيسية</a></li>
+                    <li><a href="tech.html" class="nav-link" data-color="blue">تكنولوجيا</a></li>
+                    <li><a href="horizons.html" class="nav-link" data-color="yellow">آفاق</a></li>
+                    <li><a href="social.html" class="nav-link" data-color="red">اجتماعي</a></li>
+                    <li><a href="podcast.html" class="nav-link" data-color="phosphor">بودكاست</a></li>
+                </ul>
+            </nav>
+
+            <!-- Header Actions -->
+            <div class="header-actions" style="display: flex; gap: 20px; align-items: center;">
+                <div class="lang-toggle" id="lang-toggle" style="cursor: pointer; color: var(--text-secondary); font-size: 1.1rem; font-weight: 700; font-family: 'Ko Sans', sans-serif; transition: color 0.2s;" title="ترجمة / Translate">
+                    EN
+                </div>
+                <!-- Search Icon -->
+                <div class="search-btn">
+                    <i class="fa-solid fa-search"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Sub Navigation / Tags Slider -->
+    <div class="sub-nav">
+        <div class="container sub-nav-container">
+            <ul class="tags-list">
+                <li><a href="#">عن التقارير</a></li>
+                <li><a href="#">الذكاء الاصطناعي</a></li>
+                <li><a href="#">روبوت</a></li>
+                <li><a href="#">السعودية ٢٣</a></li>
+                <li><a href="#">اقتصاد ورقمية</a></li>
+                <li><a href="#">برامج</a></li>
+                <li><a href="#">السينما العربية</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="container">
+        
+        <!-- Hero Section -->
+        <!-- Hero Section Slider -->
+        <section class="hero-section hero-slider-wrapper">
+            <div class="hero-slider" id="hero-slider">
+                <!-- Slide 1 -->
+                <div class="hero-card slide active">
+                    <div class="placeholder-media" style="background-image: url('https://images.unsplash.com/photo-1512632578888-169bbbc64f33?auto=format&fit=crop&q=80&w=1200&h=600');"></div>
+                    <div class="hero-content">
+                        <span class="badge blue">تكنولوجيا</span>
+                        <h1 class="hero-title">دبي تستعد لاستضافة أكبر حدث تقني في المنطقة ومستقبل الذكاء الاصطناعي</h1>
+                        <div class="hero-meta">
+                            <span><i class="fa-solid fa-clock"></i> قبل ٤ ساعات</span>
+                        </div>
+                    </div>
+                    <div class="play-indicator"><i class="fa-solid fa-play"></i></div>
+                </div>
+                <!-- Slide 2 -->
+                <div class="hero-card slide">
+                    <div class="placeholder-media" style="background-image: url('https://images.unsplash.com/photo-1542816417-0983c9c9ad53?auto=format&fit=crop&q=80&w=1200&h=600');"></div>
+                    <div class="hero-content">
+                        <span class="badge yellow">آفاق</span>
+                        <h1 class="hero-title">أزمة تمويل تلوح في وول ستريت.. هل تهدد الشركات والوظائف؟</h1>
+                        <div class="hero-meta">
+                            <span><i class="fa-solid fa-clock"></i> قبل ٦ ساعات</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Slide 3 -->
+                <div class="hero-card slide">
+                    <div class="placeholder-media" style="background-image: url('https://images.unsplash.com/photo-1628126235206-5260b9ea6441?auto=format&fit=crop&q=80&w=1200&h=600');"></div>
+                    <div class="hero-content">
+                        <span class="badge red">اجتماعي</span>
+                        <h1 class="hero-title">صناعة المحتوى الرقمي وتأثيرها على الشباب في العصر الحديث</h1>
+                        <div class="hero-meta">
+                            <span><i class="fa-solid fa-clock"></i> قبل ساعتين</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slider Controls -->
+            <button class="slider-btn prev-btn" id="slider-prev"><i class="fa-solid fa-chevron-right"></i></button>
+            <button class="slider-btn next-btn" id="slider-next"><i class="fa-solid fa-chevron-left"></i></button>
+            
+            <!-- Pagination -->
+            <div class="slider-pagination" id="slider-pagination">
+                <div class="progress-bar active" data-index="0"></div>
+                <div class="progress-bar" data-index="1"></div>
+                <div class="progress-bar" data-index="2"></div>
+            </div>
+        </section>
+
+        <!-- Dynamic Category Title (invisible by default, changes with JS) -->
+        <div class="category-header hidden">
+            <h2 id="dynamic-category-title">اجتماعي</h2>
+            <div class="category-indicator"></div>
+        </div>
+
+        <!-- Media Grid -->
+        <section class="media-grid">
+            <!-- Card 1 -->
+            <article class="media-card">
+                <div class="card-thumb" style="background-image: url('https://images.unsplash.com/photo-1542816417-0983c9c9ad53?auto=format&fit=crop&q=80&w=600');">
+                    <span class="type-badge"><i class="fa-solid fa-play"></i> فيديو</span>
+                    <span class="tag yellow">آفاق</span>
+                </div>
+                <div class="card-info">
+                    <h3 class="card-title">من أين العزة والكرامة؟ شهادات من عهد الصحابة في الشرق الأوسط</h3>
+                </div>
+            </article>
+
+            <!-- Card 2 -->
+            <article class="media-card">
+                <div class="card-thumb" style="background-image: url('https://images.unsplash.com/photo-1628126235206-5260b9ea6441?auto=format&fit=crop&q=80&w=600');">
+                    <span class="type-badge"><i class="fa-solid fa-image"></i> صور</span>
+                    <span class="tag yellow">آفاق</span>
+                </div>
+                <div class="card-info">
+                    <h3 class="card-title">عطر من الماضي ينتعش في الأسواق الحديثة بتركيبة فريدة</h3>
+                </div>
+            </article>
+
+            <!-- Card 3 -->
+            <article class="media-card">
+                <div class="card-thumb" style="background-image: url('https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&q=80&w=600');">
+                    <span class="type-badge"><i class="fa-solid fa-play"></i> فيديو</span>
+                    <span class="tag blue">تكنولوجيا</span>
+                </div>
+                <div class="card-info">
+                    <h3 class="card-title">الذكاء الاصطناعي يقرأ العقول بدقة تفوق التوقعات العلمية</h3>
+                </div>
+            </article>
+
+            <!-- Card 4 -->
+            <article class="media-card">
+                <div class="card-thumb" style="background-image: url('https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?auto=format&fit=crop&q=80&w=600');">
+                    <span class="type-badge"><i class="fa-solid fa-play"></i> فيديو</span>
+                    <span class="tag blue">تكنولوجيا</span>
+                </div>
+                <div class="card-info">
+                    <h3 class="card-title">السيارات الكهربائية تسيطر على معارض جنيف في مفاجأة كبرى</h3>
+                </div>
+            </article>
+
+            <!-- Card 5 -->
+            <article class="media-card">
+                <div class="card-thumb" style="background-image: url('https://images.unsplash.com/photo-1560945892-95b6dd3ef026?auto=format&fit=crop&q=80&w=600');">
+                    <span class="type-badge"><i class="fa-solid fa-file-lines"></i> مقال</span>
+                    <span class="tag red">اجتماعي</span>
+                </div>
+                <div class="card-info">
+                    <h3 class="card-title">احتجاجات واسعة تجتاح عدة عواصم حول العالم وسط أزمة غلاء</h3>
+                </div>
+            </article>
+
+            <!-- Card 6 -->
+            <article class="media-card">
+                <div class="card-thumb" style="background-image: url('https://images.unsplash.com/photo-1596558450255-7c0b7be9d56a?auto=format&fit=crop&q=80&w=600');">
+                    <span class="type-badge"><i class="fa-solid fa-play"></i> فيديو</span>
+                    <span class="tag lime">الرئيسية</span>
+                </div>
+                <div class="card-info">
+                    <h3 class="card-title">الهواتف الذكية تكتسب ميزات جديدة في الجيل القادم</h3>
+                </div>
+            </article>
+        </section>
+
+        <!-- Load More Button -->
+        <div class="load-more-container">
+            <button class="load-more-btn" id="loadMoreBtn">تحميل المزيد</button>
+        </div>
+
+        <!-- Podcasts Section -->
+        <section class="podcasts-section">
+            <div class="section-header">
+                <h2><i class="fa-solid fa-headphones"></i> بودكاست</h2>
+            </div>
+            
+            <div class="podcasts-grid">
+                <!-- Podcast 1 -->
+                <div class="podcast-card">
+                    <div class="podcast-thumb" style="background-image: url('https://images.unsplash.com/photo-1590602847861-f357a9332bbc?auto=format&fit=crop&q=80&w=400');"></div>
+                    <div class="podcast-info">
+                        <span class="podcast-ep">الحلقة ٧٤</span>
+                        <h4 class="podcast-title">ما مدى تأثير التوتر النفسي والاجتماعي</h4>
+                        <div class="podcast-meta">
+                            <span><i class="fa-solid fa-microphone"></i> أحمد علي</span>
+                            <span>• ١٢ دقيقة</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Podcast 2 -->
+                <div class="podcast-card">
+                    <div class="podcast-thumb" style="background-image: url('https://images.unsplash.com/photo-1478737270239-2f02b77fc618?auto=format&fit=crop&q=80&w=400');"></div>
+                    <div class="podcast-info">
+                        <span class="podcast-ep">الحلقة ٢٤</span>
+                        <h4 class="podcast-title">مستقبل التقنية مع ثورة الذكاء الاصطناعي</h4>
+                        <div class="podcast-meta">
+                            <span><i class="fa-solid fa-microphone"></i> خديجة حسن</span>
+                            <span>• ٤٥ دقيقة</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Podcast 3 -->
+                <div class="podcast-card">
+                    <div class="podcast-thumb" style="background-image: url('https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&q=80&w=400');"></div>
+                    <div class="podcast-info">
+                        <span class="podcast-ep">الحلقة ٥</span>
+                        <h4 class="podcast-title">حوارات ثقافية: الهوية العربية في عصر العولمة</h4>
+                        <div class="podcast-meta">
+                            <span><i class="fa-solid fa-microphone"></i> محمود زيد</span>
+                            <span>• ٣٠ دقيقة</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Articles Section -->
+        <section class="articles-section">
+            <div class="section-header with-link">
+                <h2>مقالات وأخبار</h2>
+                <a href="#" class="view-all">عرض الكُل <i class="fa-solid fa-chevron-left"></i></a>
+            </div>
+
+            <div class="articles-grid">
+                <!-- Article 1 -->
+                <article class="article-card">
+                    <div class="article-thumb" style="background-image: url('https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&q=80&w=600');"></div>
+                    <div class="article-info">
+                        <h3 class="article-title">كيف تغير وسائل التواصل الاجتماعي مستقبل الإعلام؟</h3>
+                        <span class="tag small blue">تكنولوجيا</span>
+                    </div>
+                </article>
+
+                <!-- Article 2 -->
+                <article class="article-card">
+                    <div class="article-thumb" style="background-image: url('https://images.unsplash.com/photo-1508681146241-11c521ab66f0?auto=format&fit=crop&q=80&w=600');"></div>
+                    <div class="article-info">
+                        <h3 class="article-title">صناعة المحتوى الرقمي: فرص وتحديات أمام الجيل الصاعد</h3>
+                        <span class="tag small yellow">آفاق</span>
+                    </div>
+                </article>
+
+                <!-- Article 3 -->
+                <article class="article-card">
+                    <div class="article-thumb" style="background-image: url('https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&q=80&w=600');"></div>
+                    <div class="article-info">
+                        <h3 class="article-title">مستقبل الإعلام الرقمي في العالم العربي بين الواقع والمأمول</h3>
+                        <span class="tag small lime">الرئيسية</span>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Most Read Section -->
+        <section class="most-read-section">
+            <div class="section-header" style="justify-content: flex-end;">
+                <h2 style="font-size: 2.5rem; font-weight: 900;">الأكثر قراءة</h2>
+            </div>
+            
+            <div class="most-read-container">
+                <div class="most-read-image">
+                    <div class="preview-img" style="background-image: url('https://images.unsplash.com/photo-1580128660010-fd027e1e587a?auto=format&fit=crop&q=80&w=800');"></div>
+                </div>
+                
+                <div class="most-read-list">
+                    <div class="read-item" data-img="https://images.unsplash.com/photo-1580128660010-fd027e1e587a?auto=format&fit=crop&q=80&w=800">
+                        <span class="read-num">01</span>
+                        <div class="read-content">
+                            <span class="badge red">سياسة</span>
+                            <h3>ترامب: هرمز مفتوح.. لكن الحصار على إيران مستمر</h3>
+                        </div>
+                    </div>
+                    <div class="read-item" data-img="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&q=80&w=800">
+                        <span class="read-num">02</span>
+                        <div class="read-content">
+                            <span class="badge blue">مال واعمال</span>
+                            <h3>فتح هرمز يضغط النفط ويرفع وول ستريت</h3>
+                        </div>
+                    </div>
+                    <div class="read-item" data-img="https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&q=80&w=800">
+                        <span class="read-num">03</span>
+                        <div class="read-content">
+                            <span class="badge orange" style="background-color: #f97316; color: white;">كرة قدم</span>
+                            <h3>منزل مارادونا.. ملجأ الفقراء في الأرجنتين</h3>
+                        </div>
+                    </div>
+                    <div class="read-item" data-img="https://images.unsplash.com/photo-1523995462485-3d171b5c8fa9?auto=format&fit=crop&q=80&w=800">
+                        <span class="read-num">04</span>
+                        <div class="read-content">
+                            <span class="badge red">دبلوماسية</span>
+                            <h3>من جورج إلى إليزابيث وتشارلز.. كيف ترمم لندن صدع أميركا؟</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container footer-container">
+            <div class="footer-about">
+                <a href="index.html" class="logo footer-logo">
+                    <img src="Logo WAW.png" alt="واو" class="site-logo">
+                </a>
+                <p class="footer-desc">
+                    منصة إخبارية إعلامية متخصصة في نقل الحقائق وبث الوعي في العالم العربي بكل حيادية وشفافية. تفعل المنصة التقنية الحديثة لتقديم الأخبار بصورة مبتكرة لتكون الأقرب للجمهور.
+                </p>
+                <div class="copyright">
+                    <p>جميع الحقوق محفوظة واو © ٢٠٢٦</p>
+                </div>
+            </div>
+
+            <div class="footer-links">
+                <div class="links-column">
+                    <h4>استكشف</h4>
+                    <ul>
+                        <li><a href="index.html">الرئيسية</a></li>
+                        <li><a href="tech.html">تكنولوجيا</a></li>
+                        <li><a href="horizons.html">آفاق</a></li>
+                        <li><a href="social.html">اجتماعي</a></li>
+                    </ul>
+                </div>
+                <div class="links-column">
+                    <h4>روابط هامة</h4>
+                    <ul>
+                        <li><a href="#">عن واو</a></li>
+                        <li><a href="#">شروط الخدمة</a></li>
+                        <li><a href="#">سياسة الخصوصية</a></li>
+                        <li><a href="#">ملفات تعريف الارتباط</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-social">
+                <h4>تواصل معنا</h4>
+                <div class="social-icons">
+                    <a href="#"><i class="fa-brands fa-whatsapp"></i></a>
+                    <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#"><i class="fa-brands fa-tiktok"></i></a>
+                    <a href="#"><i class="fa-brands fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top Button -->
+    <button class="scroll-top-btn" id="scrollTopBtn">
+        <i class="fa-solid fa-chevron-up"></i>
+    </button>
+
+    <!-- Custom JS -->
+    <script src="script.js"></script>
+</body>
+</html>
